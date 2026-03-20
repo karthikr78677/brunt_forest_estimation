@@ -1,0 +1,14 @@
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+nav {
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
+}
+
+.container {
+    padding: 20px;
+}

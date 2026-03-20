@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Upload Sentinel-2 Bands</h3>
+
+<form method="POST" action="/process" enctype="multipart/form-data">
+    <p>Before B08</p>
+    <input type="file" name="before_b08" required>
+
+    <p>Before B12</p>
+    <input type="file" name="before_b12" required>
+
+    <p>After B08</p>
+    <input type="file" name="after_b08" required>
+
+    <p>After B12</p>
+    <input type="file" name="after_b12" required>
+
+    <button type="submit">Process</button>
+</form>
+
+{% if results %}
+<h3>Results</h3>
+
+<img src="{{ url_for('static', filename='images/nbr_before.png') }}" width="400">
+<img src="{{ url_for('static', filename='images/nbr_after.png') }}" width="400">
+<img src="{{ url_for('static', filename='images/dnbr.png') }}" width="400">
+<img src="{{ url_for('static', filename='images/burn_severity.png') }}" width="400">
+
+{% if area_stats %}
+<h3>Area Statistics (Hectares)</h3>
+<table border="1">
+    <tr>
+        <th>Severity</th>
+        <th>Area (ha)</th>
+    </tr>
+    {% for key, value in area_stats.items() %}
+    <tr>
+        <td>{{ key }}</td>
+        <td>{{ value }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

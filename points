@@ -1,0 +1,84 @@
+“Multiple dNDVI thresholds (-0.3, -0.4, -0.45) were tested.
+The -0.45 threshold was selected as it produced burned area estimates (~70,000 ha) consistent with reported fire extent.”
+
+
+
+
+| Percentile | Threshold | Area (ha) | Polygon count |
+| ---------- | --------- | --------- | ------------- |
+| 5%         | -0.469    | 52,495    | 1344          |
+| 4%         | -0.484    | 40,563    | 1195          |
+| 3%         | -0.501    | 28,946    | 1017          |
+| 2%         | -0.520    | 17,939    | 790           |
+| 1%         | -0.544    | 7,745     | 490           |
+
+
+The NDVI distribution is heavily influenced by:
+
+Seasonal vegetation decline
+
+Soil moisture changes
+
+Mixed land cover
+
+Non-vegetated areas
+
+So when you take strict percentiles (1–5%), you're isolating only the most extreme damage — probably core high-severity burn zones.
+
+But moderate burn severity areas are not included.
+
+That’s why percentile underestimates
+
+
+
+
+
+***the by ndvi is not works we are moving to the DNBR for that B08 for 10m and B12 for 20m
+
+| Threshold | Burned Pixel % | Area (ha)  |
+| --------- | -------------- | ---------- |
+(FIXED)| 0.30      | 7.85%          | **86,879** |
+| 0.35      | 3.99%          | 41,705     |
+| 0.40      | 1.45%          | 14,002     |
+| 0.45      | 0.35%          | 3,182      |
+
+
+
+
+| dNBR        | Class    |
+| ----------- | -------- |
+| ≤ 0.10      | Unburned |
+| 0.10 – 0.30 | Low      |
+| 0.30 – 0.50 | Moderate |
+| > 0.50      | High     |
+
+
+
+
+What You’ve Achieved
+
+You now have:
+
+Index designed for wildfire (NBR)
+
+Seasonal bias correction
+
+Standardized severity threshold
+
+Sensitivity analysis (0.27–0.45 tested)
+
+Area validation against reported fire size
+
+Automated polygon filtering
+
+
+
+the final result:-dNBR Min: -1.5878357
+dNBR Max: 1.2647908
+dNBR Mean: 0.28908196
+
+Severity Area (ha):
+Unburned: 326184.61 ha
+Low: 274222.39 ha
+Moderate: 317275.96 ha
+High: 287921.04 ha 
